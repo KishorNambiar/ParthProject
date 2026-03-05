@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Car, Phone, MapPin, Clock, Mail, Instagram, Facebook, Twitter } from 'lucide-react';
+import { Menu, X, Car, Phone, MapPin, Clock, Mail, Instagram, Facebook, Twitter, ShoppingCart } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { motion, AnimatePresence } from 'motion/react';
+import { useCart } from '../context/CartContext';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { totalItems } = useCart();
 
   const navLinks = [
     { name: 'Home', path: '/' },
@@ -51,6 +53,17 @@ export function Navbar() {
 
         <div className="flex items-center gap-4">
           <Link
+            to="/checkout"
+            className="relative hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:text-primary shadow-sm transition-all"
+          >
+            <ShoppingCart className="h-4 w-4" />
+            {totalItems > 0 && (
+              <span className="absolute -top-1 -right-1 inline-flex items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white">
+                {totalItems}
+              </span>
+            )}
+          </Link>
+          <Link
             to="/booking"
             className="hidden md:flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-white shadow-lg shadow-primary/30 hover:bg-blue-600 transition-all active:scale-95"
           >
@@ -94,6 +107,13 @@ export function Navbar() {
                 className="flex h-10 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white shadow-lg"
               >
                 Book Now
+              </Link>
+              <Link
+                to="/checkout"
+                onClick={() => setIsOpen(false)}
+                className="flex h-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 shadow-sm"
+              >
+                View Cart
               </Link>
             </div>
           </motion.div>

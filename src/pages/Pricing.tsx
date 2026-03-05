@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, X, Leaf, Timer, Award, ThumbsUp } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useCart } from '../context/CartContext';
 
 const features = [
   {
@@ -116,6 +117,15 @@ const pricingPlans = [
 ];
 
 export default function Pricing() {
+  const { addItem } = useCart();
+
+  const handleAddToCart = (name: string, price: string) => {
+    const numericPrice = Number(price);
+    if (Number.isNaN(numericPrice)) return;
+    const id = name.toLowerCase().replace(/\s+/g, '-');
+    addItem({ id, name, price: numericPrice });
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Why Choose Us Section */}
@@ -230,16 +240,25 @@ export default function Pricing() {
                   ))}
                 </ul>
 
-                <Link
-                  to="/booking"
-                  className={`mt-auto w-full rounded-lg px-4 py-3 text-sm font-bold transition-all text-center ${
-                    plan.highlight
-                      ? "bg-primary text-white shadow-md shadow-primary/20 hover:bg-blue-600 hover:shadow-lg hover:shadow-primary/30 active:scale-95"
-                      : "border border-primary bg-transparent text-primary hover:bg-primary/5"
-                  }`}
-                >
-                  Select {plan.name.split(' ')[0]}
-                </Link>
+                <div className="mt-auto flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleAddToCart(plan.name, plan.price)}
+                    className={`w-full rounded-lg px-4 py-3 text-sm font-bold transition-all text-center ${
+                      plan.highlight
+                        ? "bg-primary text-white shadow-md shadow-primary/20 hover:bg-blue-600 hover:shadow-lg hover:shadow-primary/30 active:scale-95"
+                        : "border border-primary bg-transparent text-primary hover:bg-primary/5"
+                    }`}
+                  >
+                    Add to Cart
+                  </button>
+                  <Link
+                    to="/checkout"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 text-center hover:bg-slate-50 transition-colors"
+                  >
+                    Go to Checkout
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>
